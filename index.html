@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data Leak Investigation – SwiftPost</title>
+<title>Reporting Hotel Problems – Grand Meridian Hotel</title>
 <style>
   :root{
     --cream:#f6f8fa;
@@ -12,16 +12,10 @@
     --muted:#8a8177;
     --blue:#2f6b8f;
     --blue-soft:#e4eef4;
-    --blue-line:#c9dde8;
     --green:#3f6b4e;
     --green-soft:#e6f0e9;
-    --green-line:#cfe0d5;
     --amber:#c99a36;
     --amber-soft:#fdf3dd;
-    --amber-line:#f0e0b8;
-    --terra:#c1502e;
-    --terra-soft:#fbe9e2;
-    --terra-line:#f2cfc2;
     --line:#e2e7ea;
   }
   *{box-sizing:border-box;}
@@ -36,7 +30,6 @@
 
   .app{max-width:1500px;margin:0 auto;padding:12px 16px 18px;}
 
-  /* ---------- HEADER ---------- */
   header{
     display:flex;align-items:baseline;justify-content:space-between;
     gap:12px;padding:0 2px 8px;
@@ -48,249 +41,112 @@
   }
   header .brand{
     font-size:.82em;letter-spacing:.2em;text-transform:uppercase;
-    font-weight:700;color:var(--terra);
+    font-weight:700;color:var(--amber);
   }
 
-  /* ---------- CONTEXT ---------- */
-  .context{
-    background:var(--blue-soft);
-    border:1px solid var(--blue-line);
-    border-left:4px solid var(--blue);
-    border-radius:10px;
-    padding:9px 14px;
-    margin-bottom:10px;
-  }
-  .context .label{
-    font-size:.72em;letter-spacing:.14em;text-transform:uppercase;
-    font-weight:700;color:var(--blue);margin-bottom:3px;
-  }
-  .context p{margin:0;font-size:.98em;line-height:1.4;}
-  .context p + p{margin-top:3px;}
-  .context strong{color:#265b78;}
-
-  /* ---------- FLIP CARDS ---------- */
-  .people{
+  main{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:10px;
-    margin-bottom:10px;
+    grid-template-columns:1fr 1fr 1.05fr;
+    gap:10px;align-items:start;
   }
 
-  .flip{
-    perspective:1200px;
-    height:300px;
-    cursor:pointer;
-    outline:none;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .flip-inner{
-    position:relative;
-    width:100%;height:100%;
-    transform-style:preserve-3d;
-    transition:transform .6s cubic-bezier(.4,.2,.2,1);
-  }
-  .flip.open .flip-inner{transform:rotateY(180deg);}
-
-  .flip-front,.flip-back{
-    position:absolute;
-    inset:0;
-    backface-visibility:hidden;
-    -webkit-backface-visibility:hidden;
-    border-radius:12px;
-    border:1px solid var(--line);
-    overflow:hidden;
+  .card{
     background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;
   }
-  .flip-back{transform:rotateY(180deg);}
-
-  /* front */
-  .flip-front{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:4px;
-    text-align:center;
-    padding:16px;
-    transition:box-shadow .25s, border-color .25s;
-  }
-  .flip:hover .flip-front,
-  .flip:focus-visible .flip-front{
-    box-shadow:0 6px 18px rgba(0,0,0,.08);
-  }
-  .p-ico{font-size:2em;line-height:1;}
-  .p-name{
-    font-family:Georgia,"Times New Roman",serif;
-    font-size:1.8em;
-    letter-spacing:-.01em;
-    margin-top:4px;
-  }
-  .p-role{
-    font-size:.72em;
-    letter-spacing:.16em;
-    text-transform:uppercase;
-    font-weight:700;
-    opacity:.6;
-  }
-  .plus{
-    position:absolute;
-    top:9px;right:11px;
-    font-size:1.25em;
-    font-weight:300;
-    line-height:1;
-    opacity:.45;
-    transition:transform .4s, opacity .25s;
-  }
-  .flip:hover .plus{opacity:.8;transform:rotate(90deg);}
-
-  /* cores por pessoa (front + back header) */
-  .lucas .flip-front{background:linear-gradient(160deg,#f2f8fc,var(--blue-soft));border-color:var(--blue-line);color:#265b78;}
-  .lili .flip-front{background:linear-gradient(160deg,#fffaf0,var(--amber-soft));border-color:var(--amber-line);color:#8a6415;}
-  .priscila .flip-front{background:linear-gradient(160deg,#f3f9f5,var(--green-soft));border-color:var(--green-line);color:#2f5539;}
-  .patty .flip-front{background:linear-gradient(160deg,#fdf4f0,var(--terra-soft));border-color:var(--terra-line);color:#8f3a1f;}
-
-  /* back */
-  .flip-back{display:flex;flex-direction:column;}
-  .back-head{
+  .card-head{
     display:flex;align-items:center;gap:7px;
-    padding:8px 12px;
-    font-weight:700;
+    padding:8px 12px;font-weight:700;
     border-bottom:1px solid var(--line);
-    flex:none;
   }
-  .back-head .live{
-    margin-left:auto;
-    font-size:.66em;
-    letter-spacing:.1em;
-    text-transform:uppercase;
-    font-weight:700;
-    color:var(--green);
-    opacity:.95;
+  .card-head .ico{font-size:1.1em;line-height:1;}
+  .card-head small{
+    margin-left:auto;font-size:.7em;letter-spacing:.12em;
+    text-transform:uppercase;font-weight:600;opacity:.6;
   }
-  .lucas .back-head{background:var(--blue-soft);color:#265b78;}
-  .lili .back-head{background:var(--amber-soft);color:#8a6415;}
-  .priscila .back-head{background:var(--green-soft);color:#2f5539;}
-  .patty .back-head{background:var(--terra-soft);color:#8f3a1f;}
+  .staff .card-head{background:var(--blue-soft);color:#265b78;}
+  .visitor .card-head{background:var(--green-soft);color:#2f5539;}
+  .plans .card-head{background:var(--amber-soft);color:#8a6415;}
 
   ol.cues{
-    margin:0;
-    padding:8px 12px 10px;
-    list-style:none;
-    counter-reset:c;
-    overflow:auto;
+    margin:0;padding:8px 12px 10px;list-style:none;counter-reset:c;
   }
   ol.cues li{
-    counter-increment:c;
-    position:relative;
-    padding:4px 0 4px 22px;
-    border-bottom:1px dashed #eef1f3;
+    counter-increment:c;position:relative;
+    padding:5px 0 5px 24px;border-bottom:1px dashed #eef1f3;
     font-weight:600;
-    font-size:.96em;
+    letter-spacing:.005em;
   }
   ol.cues li:last-child{border-bottom:none;}
   ol.cues li::before{
-    content:counter(c);
-    position:absolute;
-    left:0;top:5px;
-    width:16px;height:16px;
-    border-radius:5px;
+    content:counter(c);position:absolute;left:0;top:6px;
+    width:17px;height:17px;border-radius:5px;
     display:flex;align-items:center;justify-content:center;
-    font-size:.66em;font-weight:700;
+    font-size:.7em;font-weight:700;
   }
-  .lucas ol.cues li::before{background:#d5e6ef;color:#265b78;}
-  .lili ol.cues li::before{background:#f5e4bd;color:#8a6415;}
-  .priscila ol.cues li::before{background:#d9e8df;color:#2f5539;}
-  .patty ol.cues li::before{background:#f7ded3;color:#a3431f;}
+  .staff ol.cues li::before{background:#d5e6ef;color:#265b78;}
+  .visitor ol.cues li::before{background:#d9e8df;color:#2f5539;}
 
-  ol.cues li .sep{color:var(--muted);font-weight:400;padding:0 2px;opacity:.7;}
-  ol.cues li .hint{
-    font-weight:400;font-style:italic;font-size:.82em;
-    color:var(--muted);margin-left:3px;
-  }
-
-  /* ---------- CASE FILE ---------- */
-  .case{
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:12px;
-    overflow:hidden;
-  }
-  .case-head{
-    display:flex;align-items:center;gap:7px;
-    padding:8px 12px;
-    font-weight:700;
-    border-bottom:1px solid var(--line);
-    background:#f0f3f5;
-    color:#3c454b;
-  }
-  .case-head small{
-    margin-left:auto;
-    font-size:.7em;letter-spacing:.12em;
-    text-transform:uppercase;font-weight:600;opacity:.6;
-  }
-  .case-body{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:0 16px;
-    padding:10px 14px 12px;
-  }
-  .info{
-    display:flex;
-    flex-direction:column;
-    gap:1px;
-    padding:5px 0;
-    border-bottom:1px dashed #eef1f3;
-    min-width:0;
-  }
-  .info .k{
-    font-size:.7em;
-    letter-spacing:.1em;
-    text-transform:uppercase;
+  /* separador entre keywords */
+  ol.cues li .sep{
     color:var(--muted);
-    font-weight:600;
+    font-weight:400;
+    padding:0 3px;
+    opacity:.7;
   }
-  .info .v{font-weight:600;}
-
-  .case-foot{
-    grid-column:1/-1;
-    margin-top:6px;
-    background:var(--green-soft);
-    color:#2f5539;
-    font-weight:700;
-    padding:5px 10px;
-    border-radius:6px;
-    text-align:center;
-    font-size:.92em;
+  /* dica gramatical leve (opcional) */
+  ol.cues li .hint{
+    font-weight:400;
+    font-style:italic;
+    font-size:.82em;
+    color:var(--muted);
+    margin-left:4px;
   }
 
-  /* ---------- RESPONSIVO ---------- */
-  @media (max-width:1100px){
-    .people{grid-template-columns:repeat(2,1fr);}
-    .flip{height:290px;}
+  .plans-body{padding:8px 12px 10px;}
+  .plans-body h3{
+    font-size:.76em;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--blue);border-bottom:2px solid var(--blue-soft);
+    padding-bottom:2px;margin:0 0 5px;
   }
-  @media (max-width:620px){
-    .people{grid-template-columns:1fr;}
-    .case-body{grid-template-columns:1fr 1fr;}
+  .plans-body h3:not(:first-child){margin-top:10px;}
+
+  .plan{display:flex;align-items:baseline;gap:4px;margin-bottom:2px;}
+  .plan .name{font-weight:700;white-space:nowrap;}
+  .plan .dots{
+    flex:1;border-bottom:1px dotted #cfd8dd;
+    transform:translateY(-2px);min-width:6px;
+  }
+  .plan .price{
+    font-weight:700;color:var(--green);
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .plan .price.warn{color:var(--amber);}
+  .plan .inc{
+    display:block;padding-left:2px;margin:-1px 0 4px;
+    font-size:.88em;color:var(--muted);
   }
 
-  /* ---------- PRINT (A4 paisagem, cards abertos) ---------- */
+  .info{
+    display:flex;justify-content:space-between;gap:8px;
+    padding:3px 0;border-bottom:1px dashed #eef1f3;
+  }
+  .info:last-child{border-bottom:none;}
+  .info span:first-child{color:var(--muted);}
+  .info span:last-child{font-weight:600;text-align:right;}
+
+  @media (max-width:900px){
+    main{grid-template-columns:1fr;}
+  }
+
   @page{size:A4 landscape;margin:8mm;}
   @media print{
     body{background:#fff;}
     .app{max-width:none;padding:0;}
+    main{grid-template-columns:1fr 1fr 1.05fr;gap:8px;}
+    .card{border-radius:6px;}
     h1{font-size:16px;}
-    .people{grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px;}
-    .flip{height:auto;}
-    .flip-inner{transform:none !important;}
-    .flip-front{display:none;}
-    .flip-back{
-      position:static;
-      transform:none;
-      border-radius:6px;
-    }
-    ol.cues{overflow:visible;}
-    .case-body{grid-template-columns:repeat(4,1fr);}
-    .context{margin-bottom:6px;}
   }
 </style>
 </head>
@@ -298,158 +154,114 @@
 <div class="app">
 
   <header>
-    <h1>Data Leak Investigation</h1>
-    <span class="brand">SwiftPost · Live</span>
+    <h1>Reporting Hotel Problems</h1>
+    <span class="brand">Grand Meridian Hotel</span>
   </header>
-
-  <!-- ============ CONTEXT ============ -->
-  <div class="context">
-    <div class="label">Your task</div>
-    <p><strong>Scenario:</strong> you work at <strong>SwiftPost</strong>, a logistics company. Customer names and addresses are being sent to a competitor — and the leak may come from <strong>inside</strong> the company.</p>
-    <p>You have a <strong>10-minute meeting</strong>. <strong>Click a name</strong> to see that person's role. Use the key words to build your own sentences, then complete the <strong>Case File</strong> together.</p>
-  </div>
 
   <main>
 
-    <!-- ============ PEOPLE (FLIP CARDS) ============ -->
-    <div class="people">
+    <!-- ============ RECEPTIONIST ============ -->
+    <section class="card staff">
+      <div class="card-head">
+        <span class="ico">🛎️</span>
+        Receptionist
+        <small>Front desk</small>
+      </div>
+      <ol class="cues">
+        <li>Greet <span class="sep">·</span> offer help</li>
+        <li>Ask what's wrong <span class="hint">(what's the problem?)</span></li>
+        <li>Apologize <span class="sep">·</span> room number?</li>
+        <li>Explain the cause</li>
+        <li>Offer a solution</li>
+        <li>Give a time <span class="hint">(will / in 15 min)</span></li>
+        <li>Apologize again <span class="sep">·</span> goodbye</li>
+      </ol>
+    </section>
 
-      <!-- LUCAS -->
-      <div class="flip lucas" data-person="Lucas" tabindex="0" role="button" aria-pressed="false" aria-label="Lucas – Cybersecurity">
-        <div class="flip-inner">
-          <div class="flip-front">
-            <span class="plus">+</span>
-            <span class="p-ico">🔐</span>
-            <span class="p-name">Lucas</span>
-            <span class="p-role">Cybersecurity</span>
-          </div>
-          <div class="flip-back">
-            <div class="back-head">🔐 Lucas <span class="live">● live</span></div>
-            <ol class="cues">
-              <li>Strange login times</li>
-              <li>Which data? <span class="sep">·</span> names · addresses</li>
-              <li>Screenshots <span class="sep">·</span> logs as evidence</li>
-              <li>Block the account? <span class="hint">(should / must)</span></li>
-              <li>Check emails <span class="sep">·</span> USB</li>
-              <li>Write a short report</li>
-              <li>Share evidence with police</li>
-            </ol>
-          </div>
+    <!-- ============ GUEST ============ -->
+    <section class="card visitor">
+      <div class="card-head">
+        <span class="ico">🧳</span>
+        Guest
+        <small>Room 412</small>
+      </div>
+      <ol class="cues">
+        <li>Report a problem</li>
+        <li>Cold shower <span class="sep">·</span> no hot water</li>
+        <li>AC too noisy</li>
+        <li>Ask for repair <span class="sep">/</span> new room</li>
+        <li>How long will it take?</li>
+        <li>Accept <span class="sep">·</span> say thank you</li>
+        <li>Ask for extra towels</li>
+      </ol>
+    </section>
+
+    <!-- ============ HOTEL INFO ============ -->
+    <section class="card plans">
+      <div class="card-head">
+        <span class="ico">🏨</span>
+        Hotel
+        <small>Front desk log</small>
+      </div>
+
+      <div class="plans-body">
+
+        <h3>Problems Today</h3>
+
+        <div class="plan">
+          <span class="name">Cold shower</span>
+          <span class="dots"></span>
+          <span class="price">Rm 412 · 10 min</span>
         </div>
-      </div>
+        <span class="inc">boiler checked · maintenance sent</span>
 
-      <!-- LILI -->
-      <div class="flip lili" data-person="Lili" tabindex="0" role="button" aria-pressed="false" aria-label="Lili – Logistics Manager">
-        <div class="flip-inner">
-          <div class="flip-front">
-            <span class="plus">+</span>
-            <span class="p-ico">📦</span>
-            <span class="p-name">Lili</span>
-            <span class="p-role">Logistics Manager</span>
-          </div>
-          <div class="flip-back">
-            <div class="back-head">📦 Lili <span class="live">● live</span></div>
-            <ol class="cues">
-              <li>Customer complaints</li>
-              <li>Which employee? <span class="sep">·</span> check records</li>
-              <li>Business impact <span class="sep">·</span> cost</li>
-              <li>Talk to HR first</li>
-              <li>Inform customers? <span class="hint">(should we…?)</span></li>
-              <li>New security rules</li>
-              <li>Keep deliveries moving</li>
-            </ol>
-          </div>
+        <div class="plan">
+          <span class="name">Noisy AC</span>
+          <span class="dots"></span>
+          <span class="price">Rm 305 · 15 min</span>
         </div>
-      </div>
+        <span class="inc">filter cleaned · technician on floor 3</span>
 
-      <!-- PRISCILA -->
-      <div class="flip priscila" data-person="Priscila" tabindex="0" role="button" aria-pressed="false" aria-label="Priscila – Police Officer">
-        <div class="flip-inner">
-          <div class="flip-front">
-            <span class="plus">+</span>
-            <span class="p-ico">👮</span>
-            <span class="p-name">Priscila</span>
-            <span class="p-role">Police Officer</span>
-          </div>
-          <div class="flip-back">
-            <div class="back-head">👮 Priscila <span class="live">● live</span></div>
-            <ol class="cues">
-              <li>Crime report <span class="sep">·</span> case number</li>
-              <li>Data protection law</li>
-              <li>Evidence: chain of custody</li>
-              <li>Interview the employee</li>
-              <li>Search? <span class="sep">·</span> need a warrant</li>
-              <li>Charges? <span class="hint">(could / might)</span></li>
-              <li>Agree next steps</li>
-            </ol>
-          </div>
+        <div class="plan">
+          <span class="name">Wi-Fi down</span>
+          <span class="dots"></span>
+          <span class="price warn">Floor 3 · 30 min</span>
         </div>
-      </div>
+        <span class="inc">router restart · IT working on it</span>
 
-      <!-- PATTY -->
-      <div class="flip patty" data-person="Patty" tabindex="0" role="button" aria-pressed="false" aria-label="Patty – Operations and Admin">
-        <div class="flip-inner">
-          <div class="flip-front">
-            <span class="plus">+</span>
-            <span class="p-ico">🗂️</span>
-            <span class="p-name">Patty</span>
-            <span class="p-role">Operations · Admin</span>
-          </div>
-          <div class="flip-back">
-            <div class="back-head">🗂️ Patty <span class="live">● live</span></div>
-            <ol class="cues">
-              <li>Staff schedule <span class="sep">·</span> shifts</li>
-              <li>Who has access? <span class="sep">·</span> badges · keys</li>
-              <li>Talk to the team — carefully</li>
-              <li>Paper files <span class="sep">·</span> old records</li>
-              <li>Work with HR</li>
-              <li>Change the daily routine</li>
-              <li>Keep the office calm</li>
-            </ol>
-          </div>
+        <div class="plan">
+          <span class="name">TV no signal</span>
+          <span class="dots"></span>
+          <span class="price">Rm 210 · 20 min</span>
         </div>
-      </div>
+        <span class="inc">cable replaced</span>
 
-    </div>
+        <div class="plan">
+          <span class="name">No towels</span>
+          <span class="dots"></span>
+          <span class="price">Rm 118 · 5 min</span>
+        </div>
+        <span class="inc">housekeeping delivering</span>
 
-    <!-- ============ CASE FILE ============ -->
-    <section class="case">
-      <div class="case-head">
-        🗃️ Case File
-        <small>Shared · fill in together</small>
-      </div>
+        <h3>Hotel Details</h3>
 
-      <div class="case-body">
-        <div class="info"><span class="k">Company</span><span class="v">SwiftPost Logistics</span></div>
-        <div class="info"><span class="k">Data leaked</span><span class="v">Customer names · addresses</span></div>
-        <div class="info"><span class="k">Suspect</span><span class="v">1 employee · warehouse</span></div>
-        <div class="info"><span class="k">Detected</span><span class="v">Monday morning</span></div>
-        <div class="info"><span class="k">Evidence</span><span class="v">Login logs · emails</span></div>
-        <div class="info"><span class="k">Decision</span><span class="v">Suspend? · Report? · Inform?</span></div>
-        <div class="info"><span class="k">Deadline</span><span class="v">This week</span></div>
-        <div class="info"><span class="k">Owner</span><span class="v">—</span></div>
+        <div class="info">
+          <span>Breakfast</span>
+          <span>7:00 – 10:30</span>
+        </div>
+        <div class="info">
+          <span>Check-out</span>
+          <span>11:00</span>
+        </div>
+        <div class="info">
+          <span>Wi-Fi</span>
+          <span>guest@grandmeridian</span>
+        </div>
 
-        <div class="case-foot">Protect the customers · protect the case</div>
       </div>
     </section>
 
   </main>
 </div>
-
-<script>
-  document.querySelectorAll('.flip').forEach(function (card) {
-    function toggle() {
-      card.classList.toggle('open');
-      card.setAttribute('aria-pressed', card.classList.contains('open'));
-    }
-    card.addEventListener('click', toggle);
-    card.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggle();
-      }
-    });
-  });
-</script>
 </body>
 </html>
