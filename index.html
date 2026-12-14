@@ -3,150 +3,211 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reporting Hotel Problems – Grand Meridian Hotel</title>
+<title>2027 Life Changes – Open Questions</title>
 <style>
   :root{
-    --cream:#f6f8fa;
+    --cream:#fdf8f2;
     --paper:#ffffff;
-    --ink:#23272b;
+    --ink:#2b2a28;
     --muted:#8a8177;
-    --blue:#2f6b8f;
-    --blue-soft:#e4eef4;
+    --terracotta:#c1502e;
+    --terracotta-soft:#fbe9e2;
     --green:#3f6b4e;
     --green-soft:#e6f0e9;
-    --amber:#c99a36;
-    --amber-soft:#fdf3dd;
-    --line:#e2e7ea;
+    --gold:#c99a36;
+    --gold-soft:#fdf3dd;
+    --line:#e8dfd3;
   }
   *{box-sizing:border-box;}
+  html,body{height:100%;}
   body{
     margin:0;
     background:var(--cream);
     color:var(--ink);
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    font-size:clamp(11px,0.9vw,13px);
-    line-height:1.35;
+    font-size:clamp(12px,1vw,14px);
+    line-height:1.4;
   }
 
-  .app{max-width:1500px;margin:0 auto;padding:12px 16px 18px;}
+  .app{
+    height:100dvh;
+    display:grid;
+    grid-template-rows:auto 1fr;
+    gap:10px;
+    padding:12px 16px 14px;
+    max-width:1600px;
+    margin:0 auto;
+  }
 
+  /* ---------- HEADER ---------- */
   header{
-    display:flex;align-items:baseline;justify-content:space-between;
-    gap:12px;padding:0 2px 8px;
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    padding:0 4px;
+    flex-wrap:wrap;
   }
+  .title-block{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
   h1{
     font-family:Georgia,"Times New Roman",serif;
-    font-size:clamp(16px,1.5vw,22px);
-    font-weight:400;letter-spacing:-.01em;margin:0;
+    font-size:clamp(18px,1.7vw,26px);
+    font-weight:400;
+    letter-spacing:-.01em;
+    margin:0;
   }
-  header .brand{
-    font-size:.82em;letter-spacing:.2em;text-transform:uppercase;
-    font-weight:700;color:var(--amber);
+  header .tag{
+    font-size:.8em;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--gold);
   }
 
+  /* ---------- MAIN ---------- */
   main{
     display:grid;
-    grid-template-columns:1fr 1fr 1.05fr;
-    gap:10px;align-items:start;
+    grid-template-columns:1fr 300px;
+    gap:12px;
+    min-height:0;
   }
 
+  /* ---------- WORD FIELD ---------- */
+  .field{
+    position:relative;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    min-height:0;
+    overflow:hidden;
+    background-image:
+      radial-gradient(circle at 1px 1px, #efe6da 1px, transparent 0);
+    background-size:22px 22px;
+  }
+
+  .field-label{
+    position:absolute;
+    top:10px;
+    left:14px;
+    font-size:.72em;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--muted);
+    pointer-events:none;
+  }
+
+  .word{
+    position:absolute;
+    transform:translate(-50%,-50%);
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:6px 14px;
+    font-weight:700;
+    font-size:clamp(11px,1vw,13.5px);
+    white-space:nowrap;
+    box-shadow:0 1px 3px rgba(43,42,40,.06);
+    cursor:default;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .word:hover{
+    transform:translate(-50%,-50%) scale(1.06);
+    box-shadow:0 3px 10px rgba(43,42,40,.14);
+  }
+  .word.green{background:var(--green-soft);border-color:#cfe0d5;color:#2f5539;}
+  .word.gold{background:var(--gold-soft);border-color:#ecd9ae;color:#8a6415;}
+  .word.terra{background:var(--terracotta-soft);border-color:#efd2c6;color:#a3431f;}
+  .word.plain{background:var(--paper);color:var(--ink);}
+
+  /* ---------- SIDE PANEL ---------- */
+  aside{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    min-height:0;
+    overflow:auto;
+  }
   .card{
     background:var(--paper);
     border:1px solid var(--line);
-    border-radius:12px;overflow:hidden;
+    border-radius:14px;
+    display:flex;
+    flex-direction:column;
+    min-height:0;
   }
   .card-head{
-    display:flex;align-items:center;gap:7px;
-    padding:8px 12px;font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 14px;
+    font-weight:700;
+    font-size:.94em;
     border-bottom:1px solid var(--line);
   }
   .card-head .ico{font-size:1.1em;line-height:1;}
   .card-head small{
-    margin-left:auto;font-size:.7em;letter-spacing:.12em;
-    text-transform:uppercase;font-weight:600;opacity:.6;
-  }
-  .staff .card-head{background:var(--blue-soft);color:#265b78;}
-  .visitor .card-head{background:var(--green-soft);color:#2f5539;}
-  .plans .card-head{background:var(--amber-soft);color:#8a6415;}
-
-  ol.cues{
-    margin:0;padding:8px 12px 10px;list-style:none;counter-reset:c;
-  }
-  ol.cues li{
-    counter-increment:c;position:relative;
-    padding:5px 0 5px 24px;border-bottom:1px dashed #eef1f3;
+    margin-left:auto;
     font-weight:600;
-    letter-spacing:.005em;
+    font-size:.72em;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    opacity:.6;
   }
-  ol.cues li:last-child{border-bottom:none;}
-  ol.cues li::before{
-    content:counter(c);position:absolute;left:0;top:6px;
-    width:17px;height:17px;border-radius:5px;
-    display:flex;align-items:center;justify-content:center;
-    font-size:.7em;font-weight:700;
-  }
-  .staff ol.cues li::before{background:#d5e6ef;color:#265b78;}
-  .visitor ol.cues li::before{background:#d9e8df;color:#2f5539;}
+  .who .card-head{background:var(--green-soft);color:#2f5539;}
+  .how .card-head{background:var(--gold-soft);color:#8a6415;}
 
-  /* separador entre keywords */
-  ol.cues li .sep{
-    color:var(--muted);
-    font-weight:400;
-    padding:0 3px;
-    opacity:.7;
-  }
-  /* dica gramatical leve (opcional) */
-  ol.cues li .hint{
-    font-weight:400;
-    font-style:italic;
-    font-size:.82em;
-    color:var(--muted);
-    margin-left:4px;
-  }
+  .card-body{padding:10px 14px 12px;}
 
-  .plans-body{padding:8px 12px 10px;}
-  .plans-body h3{
-    font-size:.76em;letter-spacing:.12em;text-transform:uppercase;
-    color:var(--blue);border-bottom:2px solid var(--blue-soft);
-    padding-bottom:2px;margin:0 0 5px;
+  ul.starters{
+    margin:0;
+    padding:0;
+    list-style:none;
   }
-  .plans-body h3:not(:first-child){margin-top:10px;}
-
-  .plan{display:flex;align-items:baseline;gap:4px;margin-bottom:2px;}
-  .plan .name{font-weight:700;white-space:nowrap;}
-  .plan .dots{
-    flex:1;border-bottom:1px dotted #cfd8dd;
-    transform:translateY(-2px);min-width:6px;
+  ul.starters li{
+    position:relative;
+    padding:6px 0 6px 16px;
+    border-bottom:1px dashed #f2ece3;
+    font-size:.95em;
   }
-  .plan .price{
-    font-weight:700;color:var(--green);
-    font-variant-numeric:tabular-nums;white-space:nowrap;
-  }
-  .plan .price.warn{color:var(--amber);}
-  .plan .inc{
-    display:block;padding-left:2px;margin:-1px 0 4px;
-    font-size:.88em;color:var(--muted);
+  ul.starters li:last-child{border-bottom:none;}
+  ul.starters li::before{
+    content:"›";
+    position:absolute;
+    left:0;
+    top:5px;
+    color:var(--gold);
+    font-weight:700;
+    font-size:1.1em;
   }
 
-  .info{
-    display:flex;justify-content:space-between;gap:8px;
-    padding:3px 0;border-bottom:1px dashed #eef1f3;
+  .rule{
+    margin:8px 0 0;
+    padding:8px 10px;
+    background:var(--gold-soft);
+    border-radius:8px;
+    font-size:.9em;
+    color:#7a6a4a;
+    font-weight:600;
   }
-  .info:last-child{border-bottom:none;}
-  .info span:first-child{color:var(--muted);}
-  .info span:last-child{font-weight:600;text-align:right;}
 
-  @media (max-width:900px){
+  /* ---------- RESPONSIVO ---------- */
+  @media (max-width:1000px){
+    .app{height:auto;min-height:100dvh;}
     main{grid-template-columns:1fr;}
+    .field{height:70vh;min-height:460px;}
+    aside{overflow:visible;}
   }
 
+  /* ---------- PRINT ---------- */
   @page{size:A4 landscape;margin:8mm;}
   @media print{
     body{background:#fff;}
-    .app{max-width:none;padding:0;}
-    main{grid-template-columns:1fr 1fr 1.05fr;gap:8px;}
-    .card{border-radius:6px;}
-    h1{font-size:16px;}
+    .app{height:auto;padding:0;gap:6px;max-width:none;}
+    main{grid-template-columns:1fr 300px;gap:8px;}
+    .field{height:170mm;}
+    .card{break-inside:avoid;}
+    h1{font-size:18px;}
   }
 </style>
 </head>
@@ -154,112 +215,85 @@
 <div class="app">
 
   <header>
-    <h1>Reporting Hotel Problems</h1>
-    <span class="brand">Grand Meridian Hotel</span>
+    <div class="title-block">
+      <h1>2027 Life Changes</h1>
+      <span class="tag">Open Questions · Every Student</span>
+    </div>
   </header>
 
   <main>
 
-    <!-- ============ RECEPTIONIST ============ -->
-    <section class="card staff">
-      <div class="card-head">
-        <span class="ico">🛎️</span>
-        Receptionist
-        <small>Front desk</small>
-      </div>
-      <ol class="cues">
-        <li>Greet <span class="sep">·</span> offer help</li>
-        <li>Ask what's wrong <span class="hint">(what's the problem?)</span></li>
-        <li>Apologize <span class="sep">·</span> room number?</li>
-        <li>Explain the cause</li>
-        <li>Offer a solution</li>
-        <li>Give a time <span class="hint">(will / in 15 min)</span></li>
-        <li>Apologize again <span class="sep">·</span> goodbye</li>
-      </ol>
+    <!-- ============ SCATTERED WORD FIELD ============ -->
+    <section class="field" aria-label="Scattered life change topics">
+      <span class="field-label">Pick a word · make an open question</span>
+
+      <span class="word green" style="left:12%; top:18%;">career</span>
+      <span class="word gold" style="left:34%; top:10%;">moving abroad</span>
+      <span class="word terra" style="left:58%; top:16%;">new skills</span>
+      <span class="word plain" style="left:82%; top:11%;">health</span>
+
+      <span class="word terra" style="left:8%; top:36%;">money</span>
+      <span class="word plain" style="left:27%; top:33%;">relationships</span>
+      <span class="word green" style="left:47%; top:30%;">travel</span>
+      <span class="word gold" style="left:70%; top:34%;">education</span>
+      <span class="word green" style="left:90%; top:33%;">family</span>
+
+      <span class="word gold" style="left:15%; top:52%;">technology</span>
+      <span class="word terra" style="left:38%; top:55%;">work-life balance</span>
+      <span class="word plain" style="left:63%; top:50%;">friends</span>
+      <span class="word green" style="left:85%; top:56%;">hobbies</span>
+
+      <span class="word plain" style="left:10%; top:70%;">dreams</span>
+      <span class="word green" style="left:30%; top:72%;">fears</span>
+      <span class="word gold" style="left:52%; top:68%;">daily routine</span>
+      <span class="word terra" style="left:73%; top:73%;">environment</span>
+      <span class="word plain" style="left:91%; top:69%;">language</span>
+
+      <span class="word terra" style="left:22%; top:87%;">biggest goal</span>
+      <span class="word gold" style="left:45%; top:85%;">new habit</span>
+      <span class="word green" style="left:67%; top:88%;">city</span>
+      <span class="word plain" style="left:86%; top:85%;">next step</span>
     </section>
 
-    <!-- ============ GUEST ============ -->
-    <section class="card visitor">
-      <div class="card-head">
-        <span class="ico">🧳</span>
-        Guest
-        <small>Room 412</small>
-      </div>
-      <ol class="cues">
-        <li>Report a problem</li>
-        <li>Cold shower <span class="sep">·</span> no hot water</li>
-        <li>AC too noisy</li>
-        <li>Ask for repair <span class="sep">/</span> new room</li>
-        <li>How long will it take?</li>
-        <li>Accept <span class="sep">·</span> say thank you</li>
-        <li>Ask for extra towels</li>
-      </ol>
-    </section>
+    <!-- ============ SIDE PANEL ============ -->
+    <aside>
 
-    <!-- ============ HOTEL INFO ============ -->
-    <section class="card plans">
-      <div class="card-head">
-        <span class="ico">🏨</span>
-        Hotel
-        <small>Front desk log</small>
-      </div>
-
-      <div class="plans-body">
-
-        <h3>Problems Today</h3>
-
-        <div class="plan">
-          <span class="name">Cold shower</span>
-          <span class="dots"></span>
-          <span class="price">Rm 412 · 10 min</span>
+      <section class="card who">
+        <div class="card-head">
+          <span class="ico">🎯</span>
+          How to play
+          <small>All students</small>
         </div>
-        <span class="inc">boiler checked · maintenance sent</span>
-
-        <div class="plan">
-          <span class="name">Noisy AC</span>
-          <span class="dots"></span>
-          <span class="price">Rm 305 · 15 min</span>
+        <div class="card-body">
+          <ul class="starters">
+            <li>Pick a word from the field.</li>
+            <li>Make an <strong>open question</strong>.</li>
+            <li>Answer, then ask another student.</li>
+            <li>Follow up: <em>“Why?” · “Tell me more.”</em></li>
+            <li>Choose a new word.</li>
+          </ul>
+          <div class="rule">Make an open question.</div>
         </div>
-        <span class="inc">filter cleaned · technician on floor 3</span>
+      </section>
 
-        <div class="plan">
-          <span class="name">Wi-Fi down</span>
-          <span class="dots"></span>
-          <span class="price warn">Floor 3 · 30 min</span>
+      <section class="card how">
+        <div class="card-head">
+          <span class="ico">💬</span>
+          Question Starters
+          <small>B1 · life changes</small>
         </div>
-        <span class="inc">router restart · IT working on it</span>
+        <div class="card-body">
+          <ul class="starters">
+            <li>What do you think about…?</li>
+            <li>How do you feel about…?</li>
+            <li>What would you like to change about…?</li>
+            <li>How do you plan to…?</li>
+            <li>What is the most important…?</li>
+          </ul>
+        </div>
+      </section>
 
-        <div class="plan">
-          <span class="name">TV no signal</span>
-          <span class="dots"></span>
-          <span class="price">Rm 210 · 20 min</span>
-        </div>
-        <span class="inc">cable replaced</span>
-
-        <div class="plan">
-          <span class="name">No towels</span>
-          <span class="dots"></span>
-          <span class="price">Rm 118 · 5 min</span>
-        </div>
-        <span class="inc">housekeeping delivering</span>
-
-        <h3>Hotel Details</h3>
-
-        <div class="info">
-          <span>Breakfast</span>
-          <span>7:00 – 10:30</span>
-        </div>
-        <div class="info">
-          <span>Check-out</span>
-          <span>11:00</span>
-        </div>
-        <div class="info">
-          <span>Wi-Fi</span>
-          <span>guest@grandmeridian</span>
-        </div>
-
-      </div>
-    </section>
+    </aside>
 
   </main>
 </div>
